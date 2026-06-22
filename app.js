@@ -176,62 +176,11 @@ function fallbackEntities() {
 function initMap() {
     map = L.map('map').setView([25.0, 122.0], 7);
 
-    // 1. 現代地図 (OpenStreetMap)
-    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    // 現代地図 (OpenStreetMap) のみをロード
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
-
-    // 2. 台湾百年歴史地図 WMTS レイヤー (1904年 明治版台湾堡図)
-    const taiwan1904 = L.tileLayer('https://gis.sinica.edu.tw/tileserver/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JM20K_1904&STYLE=_null&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg', {
-        maxZoom: 18,
-        attribution: '中央研究院 臺灣百年歷史地圖 (1904)'
-    });
-
-    // 3. 台湾百年歴史地図 WMTS レイヤー (1920年 大正版地形図)
-    const taiwan1920 = L.tileLayer('https://gis.sinica.edu.tw/tileserver/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=JM50K_1920&STYLE=_null&TILEMATRIXSET=GoogleMapsCompatible&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg', {
-        maxZoom: 18,
-        attribution: '中央研究院 臺灣百年歷史地圖 (1920)'
-    });
-
-    // タイルのロードエラー検知時にセピア古地図モードへ切り替え
-    const handleTileError = (layerName) => {
-        if (!warningShown) {
-            warningShown = true;
-            showMapWarning(layerName);
-            enableSepiaMapFilter(true); // 自動でセピア風古地図モードを適用
-        }
-    };
-
-    taiwan1904.on('tileerror', () => handleTileError("台湾堡図 (1904年)"));
-    taiwan1920.on('tileerror', () => handleTileError("大正地形図 (1920年)"));
-
-    // レイヤーマネージャー用オブジェクト
-    baseLayers = {
-        "現代地図 (OSM)": osm,
-        "台湾堡図 (1904年)": taiwan1904,
-        "大正地形図 (1920年)": taiwan1920
-    };
-
-    // レイヤーコントロールの追加
-    L.control.layers(baseLayers, null, { collapsed: false }).addTo(map);
-
-    // デフォルトで古地図レイヤーの不透明度を設定
-    const defaultOpacity = parseFloat(document.getElementById("opacity-slider").value) / 100;
-    taiwan1904.setOpacity(defaultOpacity);
-    taiwan1920.setOpacity(defaultOpacity);
-
-    // アクティブな古地図の追跡とセピアフィルターの適用
-    map.on('baselayerchange', (e) => {
-        if (e.layer === taiwan1904 || e.layer === taiwan1920) {
-            activeHistoricalLayer = e.layer;
-            enableSepiaMapFilter(true);
-            applyOpacity();
-        } else {
-            activeHistoricalLayer = null;
-            enableSepiaMapFilter(false); // 現代地図のときはフィルター解除
-        }
-    });
 
     // 簡易歴史境界・引揚航路 GeoJSON を地図上に永続追加
     renderHistoricalGeoJson();
@@ -259,72 +208,9 @@ function renderHistoricalGeoJson() {
 }
 
 /**
- * 地図のセピアフィルター適用制御
- */
-function enableSepiaMapFilter(enable) {
-    const mapContainer = document.getElementById("map");
-    if (enable) {
-        mapContainer.classList.add("historical-sepia-filter");
-    } else {
-        mapContainer.classList.remove("historical-sepia-filter");
-    }
-}
-
-/**
- * 地図上での警告トースト表示 (古地図読み込みエラー時のフォールバック通知)
- */
-function showMapWarning(layerName) {
-    const warningDiv = document.createElement("div");
-    warningDiv.className = "map-error-toast";
-    warningDiv.innerHTML = `
-        <div class="toast-header">
-            <i class="fa-solid fa-triangle-exclamation"></i> 
-            <strong>古地図接続エラー (フォールバック)</strong>
-        </div>
-        <div class="toast-body">
-            「臺灣百年歷史地圖」タイルサーバー (${layerName}) に接続できませんでした。
-            <strong>セピア調の疑似古地図モード</strong>に自動移行し、引揚航路 GeoJSON を重ね合わせて表示します。現地フィールドワーク動作に影響はありません。
-        </div>
-        <button class="toast-close-btn">&times;</button>
-    `;
-
-    document.getElementById("pane-map").appendChild(warningDiv);
-
-    warningDiv.querySelector(".toast-close-btn").addEventListener("click", () => {
-        warningDiv.remove();
-    });
-
-    setTimeout(() => {
-        if (warningDiv.parentNode) warningDiv.remove();
-    }, 8000);
-}
-
-/**
- * 透過度スライダーの適用
- */
-function applyOpacity() {
-    const slider = document.getElementById("opacity-slider");
-    const opacityVal = document.getElementById("opacity-val");
-    const value = slider.value;
-    opacityVal.innerText = `${value}%`;
-
-    const opacityDecimal = parseFloat(value) / 100;
-    
-    Object.keys(baseLayers).forEach(key => {
-        const layer = baseLayers[key];
-        if (layer !== baseLayers["現代地図 (OSM)"]) {
-            layer.setOpacity(opacityDecimal);
-        }
-    });
-}
-
-/**
  * イベントリスナーの設定
  */
 function initEventListeners() {
-    // 透過度スライダー
-    document.getElementById("opacity-slider").addEventListener("input", applyOpacity);
-
     // サンプルセレクター
     document.getElementById("sample-selector").addEventListener("change", (e) => {
         loadSample(e.target.value);
@@ -984,10 +870,9 @@ function getDistance(lat1, lon1, lat2, lon2) {
 function triggerProximityNotification(entity, distance) {
     // 接近ポップアップ警告の表示
     const warningDiv = document.createElement("div");
-    warningDiv.className = "map-error-toast";
-    warningDiv.style.borderLeft = "5px solid #3182ce"; // 青色
+    warningDiv.className = "proximity-toast";
     warningDiv.innerHTML = `
-        <div class="toast-header" style="color: #3182ce;">
+        <div class="toast-header">
             <i class="fa-solid fa-bullhorn animate-bounce"></i> 
             <strong>歴史スポット接近！ (${Math.round(distance)}m)</strong>
         </div>

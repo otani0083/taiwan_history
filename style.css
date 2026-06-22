@@ -656,13 +656,13 @@ body {
     }
 }
 
-/* 地図エラー警告トースト */
-.map-error-toast {
+/* 歴史スポット接近通知トースト */
+.proximity-toast {
     position: absolute;
     top: 20px;
     right: 20px;
-    background-color: rgba(255, 255, 255, 0.95);
-    border-left: 5px solid #e53e3e;
+    background-color: rgba(255, 255, 255, 0.98);
+    border-left: 5px solid #3182ce; /* 歴史的ブルー */
     color: var(--text-main);
     padding: 14px 18px;
     border-radius: var(--radius-sm);
@@ -672,23 +672,23 @@ body {
     animation: slideIn 0.3s ease-out;
 }
 
-.map-error-toast .toast-header {
+.proximity-toast .toast-header {
     font-weight: 700;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: #e53e3e;
+    color: #3182ce;
 }
 
-.map-error-toast .toast-body {
+.proximity-toast .toast-body {
     font-size: 11px;
     line-height: 1.5;
     color: var(--text-muted);
 }
 
-.map-error-toast .toast-close-btn {
+.proximity-toast .toast-close-btn {
     position: absolute;
     top: 8px;
     right: 10px;
@@ -700,7 +700,7 @@ body {
     opacity: 0.6;
 }
 
-.map-error-toast .toast-close-btn:hover {
+.proximity-toast .toast-close-btn:hover {
     opacity: 1;
 }
 
