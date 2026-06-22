@@ -128,7 +128,7 @@ const knowledgeBase = {
         <title>金城さん（大正14年生）の語り：台北からの引揚げと基隆の足止め</title>
         <respStmt>
           <resp>Transcription and Markup</resp>
-          <name>中村春菜研究室</name>
+          <name>歴史マッピング共同研究チーム (テスト)</name>
         </respStmt>
       </titleStmt>
       <publicationStmt>
@@ -185,7 +185,7 @@ const knowledgeBase = {
         <title>新垣さんの語り：戦後初期の沖縄とチャイナ部隊との思い出</title>
         <respStmt>
           <resp>Transcription and Markup</resp>
-          <name>中村春菜研究室</name>
+          <name>歴史マッピング共同研究チーム (テスト)</name>
         </respStmt>
       </titleStmt>
       <publicationStmt>

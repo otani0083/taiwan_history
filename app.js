@@ -620,7 +620,7 @@ function generateDynamicTei(text) {
         <title>口述記録ドラフト (歴史地名・ヨミ推測マークアップ)</title>
         <respStmt>
           <resp>Historical Toponym & Yomi Parser</resp>
-          <name>中村春菜研究室システム</name>
+          <name>歴史GISマッピング開発共同チーム (デモ)</name>
         </respStmt>
       </titleStmt>
       <publicationStmt>
