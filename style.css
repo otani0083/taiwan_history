@@ -1,0 +1,1069 @@
+:root {
+    --primary-color: #1a365d;       /* 深い藍色（沖縄の深海、台湾の伝統藍） */
+    --primary-light: #2b5c8f;
+    --primary-dark: #0f1d3a;
+    --secondary-color: #d95b43;     /* 珊瑚・赤瓦（沖縄の首里、台湾の寺院） */
+    --accent-color: #e5a93b;        /* 古地図の黄金色 */
+    --bg-main: #f5f7fa;             /* クリーンなオフホワイト */
+    --bg-card: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --font-sans: 'Inter', 'Noto Sans JP', sans-serif;
+    --font-heading: 'Outfit', 'Noto Sans JP', sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 全般的なリセット & 基本定義 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ヘッダー */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    z-index: 100;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: var(--accent-color);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo-text .subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selector-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.custom-select {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.custom-select:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.custom-select option {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+}
+
+/* アプリケーションレイアウト (3カラム) */
+.app-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    height: calc(100vh - 65px);
+    overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 500px auto;
+        overflow-y: auto;
+        height: auto;
+    }
+}
+
+/* 各ペイン (共通) */
+.pane {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.pane:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.pane-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(248, 250, 252, 0.8);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pane-header h2 {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pane-body {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    position: relative;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ボタン */
+.btn {
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #c04933;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-main);
+}
+
+/* 1. TEIテキストコーダー関係 */
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.editor-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.text-editor, .code-editor {
+    width: 100%;
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+    transition: var(--transition);
+}
+
+.text-editor:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(43, 92, 143, 0.15);
+}
+
+.code-editor {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    border: none;
+}
+
+.markup-viewer {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-y: auto;
+    background-color: #fafbfc;
+    white-space: pre-wrap;
+}
+
+/* マークアップしたテキストのタグスタイル */
+.tei-u {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.tei-speaker {
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.tei-speaker::after {
+    content: ":";
+}
+
+.tei-placeName, .tei-persName, .tei-date, .tei-event, .tei-orgName {
+    display: inline-block;
+    padding: 1px 6px;
+    margin: 0 2px;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* 地名タグ */
+.tei-placeName {
+    background-color: rgba(43, 143, 100, 0.1);
+    color: #247a52;
+    border-bottom: 2px solid #2d9d6a;
+}
+.tei-placeName:hover {
+    background-color: rgba(43, 143, 100, 0.2);
+    transform: translateY(-1px);
+}
+
+/* 人名タグ */
+.tei-persName {
+    background-color: rgba(143, 43, 92, 0.1);
+    color: #7a2452;
+    border-bottom: 2px solid #9d2d6a;
+}
+.tei-persName:hover {
+    background-color: rgba(143, 43, 92, 0.2);
+}
+
+/* 日付タグ */
+.tei-date {
+    background-color: rgba(229, 169, 59, 0.15);
+    color: #a86f18;
+    border-bottom: 2px solid var(--accent-color);
+}
+.tei-date:hover {
+    background-color: rgba(229, 169, 59, 0.25);
+}
+
+/* イベントタグ */
+.tei-event, .tei-orgName {
+    background-color: rgba(66, 153, 225, 0.1);
+    color: #2b6cb0;
+    border-bottom: 2px solid #4299e1;
+}
+.tei-event:hover, .tei-orgName:hover {
+    background-color: rgba(66, 153, 225, 0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 2. 地図関係 */
+#map {
+    height: 60%;
+    min-height: 350px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background-color: #cbd5e0;
+}
+
+/* スライダー */
+.map-layer-slider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.slider-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.custom-slider {
+    width: 80px;
+    height: 5px;
+    border-radius: 5px;
+    outline: none;
+    accent-color: var(--primary-color);
+}
+
+.slider-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary-color);
+    min-width: 28px;
+    text-align: right;
+}
+
+/* 移動タイムライン */
+.timeline-container {
+    flex: 1;
+    margin-top: 12px;
+    background-color: #fafbfc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.timeline-header h3 {
+    font-size: 13px;
+    color: var(--primary-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.timeline-speaker {
+    font-size: 12px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.timeline-track-wrapper {
+    flex: 1;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.timeline-track {
+    display: flex;
+    gap: 20px;
+    padding: 8px 10px;
+    min-width: 100%;
+}
+
+.timeline-empty-message {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+    width: 100%;
+    font-style: italic;
+    padding: 10px 0;
+}
+
+/* タイムラインの各ステップカード */
+.timeline-step {
+    flex: 0 0 160px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.timeline-step:hover {
+    border-color: var(--secondary-color);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.timeline-step.active {
+    border-color: var(--secondary-color);
+    background-color: rgba(217, 91, 67, 0.03);
+    box-shadow: 0 0 0 2px rgba(217, 91, 67, 0.2);
+}
+
+.timeline-step-date {
+    font-size: 10px;
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.timeline-step-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.timeline-step-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.3;
+}
+
+/* 3. 歴史知識アシスタント */
+.assistant-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.welcome-card {
+    text-align: center;
+    padding: 30px 16px;
+    color: var(--text-muted);
+}
+
+.welcome-icon {
+    font-size: 40px;
+    color: var(--primary-light);
+    margin-bottom: 16px;
+    opacity: 0.6;
+}
+
+.welcome-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.welcome-card .tip {
+    font-size: 12px;
+    background-color: var(--bg-main);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent-color);
+    text-align: left;
+}
+
+/* 動的な知識カード */
+.knowledge-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    animation: slideIn 0.3s ease-out;
+}
+
+.knowledge-card-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.knowledge-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.knowledge-card-type {
+    font-size: 10px;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.knowledge-card-body {
+    padding: 14px;
+}
+
+.knowledge-card-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* プロンプトセクション */
+.prompt-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.prompt-section h4 {
+    font-size: 12px;
+    color: var(--secondary-color);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.prompt-list {
+    list-style: none;
+}
+
+.prompt-item {
+    font-size: 12px;
+    line-height: 1.5;
+    background-color: #fffaf0;
+    border: 1px solid #feebc8;
+    color: #7b341e;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.prompt-item:hover {
+    background-color: #feebc8;
+    transform: translateX(2px);
+}
+
+.prompt-item::before {
+    content: "Q. ";
+    font-weight: 700;
+}
+
+/* 外部リンク */
+.knowledge-links {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.knowledge-link-item {
+    color: var(--primary-light);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.knowledge-link-item:hover {
+    text-decoration: underline;
+}
+
+/* アニメーション */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 地図エラー警告トースト */
+.map-error-toast {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-left: 5px solid #e53e3e;
+    color: var(--text-main);
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    max-width: 320px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.map-error-toast .toast-header {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #e53e3e;
+}
+
+.map-error-toast .toast-body {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.map-error-toast .toast-close-btn {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.map-error-toast .toast-close-btn:hover {
+    opacity: 1;
+}
+
+/* ヨミ解説バッジ */
+.toponym-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.toponym-badge {
+    font-size: 11px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toponym-badge strong {
+    color: var(--primary-color);
+}
+
+/* 疑似古地図（セピア風）フィルター */
+.historical-sepia-filter .leaflet-tile-pane {
+    filter: sepia(0.85) contrast(0.9) brightness(0.95) saturate(0.8) !important;
+    transition: filter 0.5s ease;
+}
+
+/* フィールドワーク用GPS設定バー */
+.fieldwork-settings-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 16px;
+    gap: 12px;
+}
+
+.gps-sim-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sim-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.custom-select-sm {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.custom-select-sm:hover {
+    border-color: var(--primary-light);
+}
+
+#btn-gps-track.active {
+    background-color: #3182ce;
+    border-color: #2b6cb0;
+    color: #ffffff;
+}
+
+/* GPS現在地用波紋（パルス）アニメーションマーカー */
+.gps-pulse-marker {
+    background: #3182ce;
+    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+    position: absolute;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 0 rgba(49, 130, 206, 0.7);
+    animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(49, 130, 206, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(49, 130, 206, 0);
+    }
+    100% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(49, 130, 206, 0);
+    }
+}
+
+/* モバイル用下部タブバー */
+.mobile-tab-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 2000;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn i {
+    font-size: 18px;
+}
+
+.tab-btn span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.tab-btn:hover {
+    color: var(--primary-light);
+}
+
+.tab-btn.active {
+    color: var(--secondary-color);
+}
+
+/* スマホ表示 (768px以下) のレスポンシブスタイル */
+@media (max-width: 768px) {
+    body {
+        overflow-y: hidden; /* スマホ全画面体験のために全体スクロールを抑制 */
+    }
+    
+    .app-header {
+        padding: 8px 12px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        height: 50px;
+    }
+    
+    .header-logo {
+        gap: 6px;
+    }
+    
+    .logo-icon {
+        font-size: 20px;
+    }
+    
+    .logo-text h1 {
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+    
+    .logo-text .subtitle {
+        display: none; /* スマホではサブタイトルを隠す */
+    }
+    
+    .header-actions {
+        gap: 4px;
+    }
+    
+    .selector-label {
+        display: none; /* スマホではラベルテキストを非表示に */
+    }
+    
+    .custom-select {
+        padding: 4px 8px;
+        font-size: 11px;
+        max-width: 140px; /* 横幅を制限 */
+    }
+    
+    .app-layout {
+        display: block;
+        padding: 0;
+        margin-bottom: 60px; /* タブバー用の余白 */
+        height: calc(100vh - 110px); /* 100vh - ヘッダー(50px) - タブバー(60px) */
+        overflow-y: hidden;
+    }
+    
+    .pane {
+        display: none; /* 基本は全て非表示 */
+        height: 100%;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+    
+    .pane.active {
+        display: flex; /* アクティブなペインのみ表示 */
+    }
+    
+    .pane-header {
+        padding: 10px 14px;
+    }
+
+    .pane-header h2 {
+        font-size: 14px;
+    }
+
+    .pane-body {
+        padding: 10px;
+    }
+
+    /* フィールドワーク用設定バーの最適化 */
+    .fieldwork-settings-bar {
+        padding: 6px 10px;
+        gap: 8px;
+    }
+
+    #btn-gps-track {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .gps-sim-box {
+        gap: 4px;
+    }
+
+    .sim-label {
+        font-size: 10px;
+    }
+
+    .custom-select-sm {
+        padding: 3px 6px;
+        font-size: 11px;
+        max-width: 120px;
+    }
+
+    /* 地図の高さ */
+    #map {
+        height: 60%;
+        min-height: 200px;
+    }
+
+    .timeline-container {
+        height: 40%;
+        margin-top: 0;
+        border-radius: 0;
+        border-top: 1px solid var(--border-color);
+        padding: 8px;
+    }
+
+    .timeline-header {
+        margin-bottom: 6px;
+    }
+
+    .timeline-header h3 {
+        font-size: 12px;
+    }
+
+    .timeline-speaker {
+        font-size: 10px;
+        padding: 1px 6px;
+    }
+
+    .timeline-step {
+        flex: 0 0 130px; /* カードを少し狭く */
+        padding: 8px;
+    }
+
+    .timeline-step-date {
+        font-size: 9px;
+    }
+
+    .timeline-step-title {
+        font-size: 11px;
+    }
+
+    .timeline-step-desc {
+        font-size: 10px;
+        margin-top: 2px;
+    }
+
+    /* テキストコーダーのスマホ最適化 */
+    .editor-container {
+        height: 100%;
+    }
+
+    .text-editor, .code-editor, .markup-viewer {
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 10px;
+    }
+
+    /* 歴史知識アシスタントのスマホ最適化 */
+    .welcome-card {
+        padding: 16px 10px;
+    }
+
+    .welcome-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .welcome-card h3 {
+        font-size: 15px;
+    }
+
+    .welcome-card p {
+        font-size: 12px;
+    }
+
+    .knowledge-card-header {
+        padding: 8px 12px;
+    }
+
+    .knowledge-card-title {
+        font-size: 13px;
+    }
+
+    .knowledge-card-body {
+        padding: 10px;
+    }
+
+    .knowledge-card-desc {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .prompt-section h4 {
+        font-size: 11px;
+    }
+
+    .prompt-item {
+        font-size: 11px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+    }
+
+    .toponym-badge {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+
+    .mobile-tab-bar {
+        display: grid; /* モバイルの時のみタブバーを表示 */
+    }
+}
+
+

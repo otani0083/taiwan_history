@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>台湾・沖縄オーラルヒストリー支援プラットフォーム</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-logo">
+            <i class="fa-solid fa-map-location-dot logo-icon"></i>
+            <div class="logo-text">
+                <h1>台湾・沖縄オーラルヒストリー支援</h1>
+                <span class="subtitle">テスト　データはダミーです。</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <label for="sample-selector" class="selector-label"><i class="fa-solid fa-file-invoice"></i> サンプル語り手:</label>
+            <select id="sample-selector" class="custom-select">
+                <option value="" disabled selected>選択してください...</option>
+                <option value="sample1">金城さん：台北からの引揚げと基隆足止め</option>
+                <option value="sample2">新垣さん：戦後沖縄のチャイナ部隊との思い出</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <!-- 左ペイン: TEIテキストコーダー -->
+        <section class="pane text-coder-pane" id="pane-editor">
+            <div class="pane-header">
+                <h2><i class="fa-solid fa-pen-nib"></i> TEIテキストコーダー</h2>
+                <div class="pane-actions">
+                    <button id="btn-markup" class="btn btn-primary" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> AIマークアップ</button>
+                    <button id="btn-xml-toggle" class="btn btn-secondary" disabled><i class="fa-solid fa-code"></i> XML表示</button>
+                </div>
+            </div>
+            
+            <div class="pane-body">
+                <!-- プレーンテキスト入力／表示 -->
+                <div class="editor-container" id="editor-raw-container">
+                    <div class="editor-header">文字起こし原稿テキスト (編集可能)</div>
+                    <textarea id="raw-transcript" placeholder="ここにオーラルヒストリーの文字起こしテキストを入力するか、右上のサンプルを選択してください..." class="text-editor"></textarea>
+                </div>
+
+                <!-- マークアップ済みテキスト表示 -->
+                <div class="editor-container hidden" id="editor-markup-container">
+                    <div class="editor-header">TEIセマンティック・マークアッププレビュー</div>
+                    <div id="markup-preview" class="markup-viewer"></div>
+                </div>
+
+                <!-- XMLコード表示 -->
+                <div class="editor-container hidden" id="editor-xml-container">
+                    <div class="editor-header">TEI-XML 出力 (標準規格)</div>
+                    <textarea id="xml-output" readonly class="code-editor"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- 中央ペイン: 歴史GISマッパー -->
+        <section class="pane map-pane active" id="pane-map">
+            <div class="pane-header">
+                <h2><i class="fa-solid fa-earth-asia"></i> 歴史GISマッパー</h2>
+                <div class="map-layer-slider">
+                    <span class="slider-label"><i class="fa-solid fa-layer-group"></i> 古地図透過度</span>
+                    <input type="range" id="opacity-slider" min="0" max="100" value="70" class="custom-slider">
+                    <span id="opacity-val" class="slider-val">70%</span>
+                </div>
+            </div>
+            
+            <!-- フィールドワーク用GPS設定 -->
+            <div class="fieldwork-settings-bar">
+                <button id="btn-gps-track" class="btn btn-secondary"><i class="fa-solid fa-location-crosshairs"></i> GPS追跡: OFF</button>
+                <div class="gps-sim-box">
+                    <label for="gps-simulator" class="sim-label"><i class="fa-solid fa-circle-play"></i> 疑似GPS:</label>
+                    <select id="gps-simulator" class="custom-select-sm">
+                        <option value="">-- 位置シミュレート --</option>
+                        <option value="taipei_taishomachi">台北・大正町 (居住地)</option>
+                        <option value="keelung_sharyoto">基隆・和平島 (琉球村)</option>
+                        <option value="kinkaseki_mine">瑞芳・金瓜石 (金銅鉱山)</option>
+                        <option value="nanfangao_port">宜蘭・南方澳 (イトマン漁港)</option>
+                        <option value="kaohsiung_hamasen">高雄・哈瑪星 (水産要所)</option>
+                        <option value="naha_port">沖縄・那覇港 (上陸地)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pane-body flex-column">
+                <div id="map"></div>
+                
+                <!-- 移動タイムライン -->
+                <div class="timeline-container" id="timeline-container">
+                    <div class="timeline-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> ライフライン（移動の足跡）</h3>
+                        <span id="timeline-speaker" class="timeline-speaker">未選択</span>
+                    </div>
+                    <div class="timeline-track-wrapper">
+                        <div id="timeline-track" class="timeline-track">
+                            <div class="timeline-empty-message">語り手を選択すると、時間と移動の経路がここに可視化されます。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右ペイン: 歴史知識アシスタント -->
+        <section class="pane assistant-pane" id="pane-assistant">
+            <div class="pane-header">
+                <h2><i class="fa-solid fa-graduation-cap"></i> 歴史知識アシスタント</h2>
+            </div>
+            <div class="pane-body">
+                <div class="assistant-content" id="assistant-content">
+                    <div class="welcome-card">
+                        <i class="fa-solid fa-circle-info welcome-icon"></i>
+                        <h3>研究・聞き取り支援へようこそ</h3>
+                        <p>左側のテキストで言及された語彙（地名、人名、歴史的出来事）に基づいて、関連する歴史的背景情報とインタビュー用の質問プロンプトがここに動的に表示されます。</p>
+                        <p class="tip"><i class="fa-solid fa-lightbulb"></i> <strong>ヒント:</strong> マークアップされた緑色のテキストをクリックすると、その地名に地図がジャンプし、詳細情報が表示されます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- モバイル用下部タブバー -->
+    <nav class="mobile-tab-bar">
+        <button class="tab-btn active" data-tab="pane-map">
+            <i class="fa-solid fa-map"></i>
+            <span>地図</span>
+        </button>
+        <button class="tab-btn" data-tab="pane-editor">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>聞き取り</span>
+        </button>
+        <button class="tab-btn" data-tab="pane-assistant">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>ガイド</span>
+        </button>
+    </nav>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Knowledge Base Data -->
+    <script src="knowledgeBase.js"></script>
+    
+    <!-- Custom Application Logic -->
+    <script src="app.js" type="module"></script>
+</body>
+</html>
